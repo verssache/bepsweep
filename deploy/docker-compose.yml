@@ -1,0 +1,20 @@
+# Local stack: Postgres only. Run the daemon with `go run ./cmd/bepsweep`.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: bepsweep
+      POSTGRES_PASSWORD: bepsweep
+      POSTGRES_DB: bepsweep_pay
+    ports:
+      - "5432:5432"
+    volumes:
+      - bepsweep_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bepsweep -d bepsweep_pay"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  bepsweep_pgdata:

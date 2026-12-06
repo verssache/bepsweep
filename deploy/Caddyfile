@@ -1,0 +1,5 @@
+# Terminate TLS in front of the API. Replace the host with your domain.
+pay.example.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8080
+}
